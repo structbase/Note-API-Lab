@@ -3,10 +3,10 @@ const Note = require("../models/Note");
 async function createNote(req, res) {
     try {
         // Ensure content exists before attempting creation
-        if (!req.body.title && !req.body.text) {
+        if (!req.body.title || !req.body.content) {
             return res
                 .status(400)
-                .json({ message: "Note content is required." });
+                .json({ message: "Title and content are required." });
         }
 
         const note = await Note.create({
