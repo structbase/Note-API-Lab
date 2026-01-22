@@ -1,5 +1,4 @@
 const Note = require("../models/Note");
-
 async function updateNote(req, res) {
     try {
         const updated = await Note.findOneAndUpdate(

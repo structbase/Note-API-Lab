@@ -10,8 +10,9 @@ async function createNote(req, res) {
         }
 
         const note = await Note.create({
-            ...req.body,
-            user: req.user._id, // Assign note to the authenticated user
+            title: req.body.title,
+            content: req.body.content,
+            user: req.user._id,
         });
         res.status(201).json(note);
     } catch (error) {
