@@ -1,3 +1,5 @@
+// server.js
+
 const express = require("express");
 const path = require("path");
 const connectDB = require("./config/connection");
@@ -12,7 +14,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 // API Routes first
-app.use(routes);
+app.use('/api',routes);
 
 // Serve static assets & handle SPA routing in production
 if (process.env.NODE_ENV === "production") {
