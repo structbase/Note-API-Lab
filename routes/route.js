@@ -41,5 +41,6 @@ router.use(authMiddleware);
 router.get("/notes", getNotes); // Read all notes for the logged-in user
 router.post("/notes", createNote); // Create a new note
 router.put("/notes/:id", updateNote); // Update a specific note (ownership verified in controller)
+router.delete("/notes/:id", deleteNote); // delete a specific note (ownership verified in controller)
 
 module.exports = router;
